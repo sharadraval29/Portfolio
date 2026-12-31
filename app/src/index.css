@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-0: #05080f;
+  --surface-1: #080e1a;
+  --surface-2: #0c1424;
+  --surface-3: #111c32;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(96, 165, 250, 0.42);
+  --accent-blue: #60a5fa;
+  --accent-sky: #38bdf8;
+  --accent-mint: #34d399;
+  --accent-teal: #65daca;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+html {
+  background-color: var(--surface-0);
+  color: var(--text-secondary);
+  font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--surface-0);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Hero atmospheric static base (always visible before/without WebGL) */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% -6%, rgba(56, 189, 248, 0.22), transparent 62%),
+    radial-gradient(ellipse 46% 42% at 84% 26%, rgba(52, 211, 153, 0.13), transparent 64%),
+    radial-gradient(ellipse 52% 45% at 14% 38%, rgba(59, 130, 246, 0.14), transparent 62%),
+    linear-gradient(180deg, #070d19 0%, #05080f 100%);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 50% at 24% 48%, rgba(5, 8, 15, 0.56), transparent 72%),
+    linear-gradient(180deg, transparent 58%, #05080f 99%);
+}
+
+/* Editorial card surface refinements */
+.rb-spotlight-surface {
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.86), rgba(9, 15, 27, 0.92)) !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  box-shadow: 0 18px 46px -34px rgba(0, 0, 0, 0.95) !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease !important;
+}
+
+.rb-spotlight-surface:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+
+/* Nav glass shell */
+.nav-shell {
+  background: rgba(8, 14, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 16px 40px -28px rgba(0, 0, 0, 0.9);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-shell-scrolled {
+  background: rgba(7, 12, 22, 0.92);
+  border-color: rgba(96, 165, 250, 0.26);
+  box-shadow: 0 20px 50px -26px rgba(15, 23, 42, 0.95);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  .rb-spotlight-surface:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05080f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+  border: 2px solid #05080f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
