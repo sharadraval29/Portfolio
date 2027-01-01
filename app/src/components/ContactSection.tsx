@@ -88,8 +88,8 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="overflow-x-clip border-t border-white/10 py-24 md:py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="contact" className="overflow-x-clip border-t border-white/10 py-20 sm:py-24 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Reveal>
           <BorderGlow
             borderRadius={28}
@@ -103,26 +103,26 @@ export function ContactSection() {
             animated={!reduced}
             className="w-full"
           >
-            <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+            <div className="grid gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
               {/* Left info column */}
-              <div className="flex flex-col justify-between lg:col-span-5">
+              <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
                 <div>
                   <p className="font-mono text-xs font-medium tracking-[0.18em] text-emerald-300">
                     CONTACT
                   </p>
-                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
                     Let’s build something meaningful
                   </h2>
-                  <p className="mt-4 leading-relaxed text-slate-300">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                     If you need a reliable developer for a Laravel application, major-version
                     upgrade, REST API, or operational dashboard, I’m ready to contribute.
                   </p>
 
                   <div className="mt-8 space-y-4 text-sm">
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 sm:flex-nowrap sm:px-4">
                       <a
                         href={`mailto:${PROFILE.email}`}
-                        className="inline-flex min-w-0 items-center gap-3 text-slate-200 transition-colors hover:text-white"
+                        className="inline-flex min-w-0 items-center gap-2 text-[13px] text-slate-200 transition-colors hover:text-white sm:gap-2.5 sm:text-sm"
                       >
                         <MailIcon className="h-4 w-4 shrink-0 text-sky-400" />
                         <span className="truncate">{PROFILE.email}</span>
@@ -131,7 +131,7 @@ export function ContactSection() {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label="Copy email address"
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+                        className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
                       >
                         {emailCopied ? (
                           <>
@@ -149,7 +149,7 @@ export function ContactSection() {
 
                     <a
                       href={`tel:${PROFILE.phone}`}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-slate-200 transition-colors hover:border-sky-400/35 hover:text-white"
+                      className="flex min-h-[46px] items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-slate-200 transition-colors hover:border-sky-400/35 hover:text-white"
                     >
                       <PhoneIcon className="h-4 w-4 shrink-0 text-emerald-400" />
                       <span>+91 {PROFILE.phone}</span>
@@ -162,12 +162,12 @@ export function ContactSection() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-6">
+                <div className="mt-8 flex flex-wrap gap-2.5 border-t border-white/10 pt-6 sm:gap-3">
                   <a
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-sky-400/40 hover:bg-white/[0.08]"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-sky-400/40 hover:bg-white/[0.08]"
                   >
                     <LinkedInIcon className="h-4 w-4 text-sky-400" />
                     LinkedIn
@@ -176,7 +176,7 @@ export function ContactSection() {
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-sky-400/40 hover:bg-white/[0.08]"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-sky-400/40 hover:bg-white/[0.08]"
                   >
                     <GithubIcon className="h-4 w-4" />
                     GitHub
@@ -184,7 +184,7 @@ export function ContactSection() {
                   <a
                     href={PROFILE.resumeUrl}
                     download="Sharad_Raval_Resume.pdf"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-emerald-400/40 hover:bg-white/[0.08]"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-emerald-400/40 hover:bg-white/[0.08]"
                   >
                     <DownloadIcon className="h-4 w-4 text-emerald-400" />
                     Résumé
@@ -196,7 +196,7 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="space-y-4 rounded-2xl border border-white/10 bg-[#050a14]/75 p-6 lg:col-span-7 sm:p-7"
+                className="min-w-0 space-y-4 rounded-2xl border border-white/10 bg-[#050a14]/75 p-4 sm:p-7 lg:col-span-7"
                 aria-label="Send a message to Sharad Raval"
               >
                 <div className="grid gap-4 sm:grid-cols-2">

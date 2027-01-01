@@ -22,17 +22,38 @@ html {
   background-color: var(--surface-0);
   color: var(--text-secondary);
   font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
 }
 
 body {
   background-color: var(--surface-0);
-  overflow-x: hidden;
-  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: calc(5.5rem + env(safe-area-inset-top, 0px));
 }
 
 /* Focus accessibility */

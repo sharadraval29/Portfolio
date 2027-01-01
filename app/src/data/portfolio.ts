@@ -49,6 +49,7 @@ export interface ProjectItem {
   previewType:
     | 'servicebook'
     | 'beauty'
+    | 'govexam'
     | 'patient'
     | 'event'
     | 'college'
@@ -58,6 +59,8 @@ export interface ProjectItem {
   caseStudyTitle: string;
   caseStudyPoints: string[];
   githubUrl: string;
+  liveUrl?: string;
+  liveLabel?: string;
   featured?: boolean;
   note?: string;
 }
@@ -79,7 +82,7 @@ export const PROFILE: Profile = {
   locationFull: 'Ahmedabad, Gujarat 382210, India',
   email: 'sharadraval101@gmail.com',
   phone: '8758443566',
-  github: 'https://github.com/SHARADRAVAL',
+  github: 'https://github.com/sharadraval29',
   linkedin: 'https://www.linkedin.com/in/sharad-raval/',
   resumeUrl: './Sharad_Raval_Resume.pdf',
   summary:
@@ -88,7 +91,7 @@ export const PROFILE: Profile = {
 };
 
 export const ABOUT_PARAGRAPHS = [
-  'I’m a developer based in Ahmedabad, Gujarat. Since January 2026, I’ve worked on UpTeams at EliteEvince Technology—a multi-tenant field-force SaaS where teams track visits, manage recurring tasks, and review performance.',
+  'I’m a developer based in Ahmedabad, Gujarat. Since January 2026, I’ve been building and maintaining a live multi-tenant field-force SaaS platform at EliteEvince Technology where teams track visits, manage recurring tasks, and review performance.',
   'Because multiple client organizations share the same platform, my day-to-day focus blends clean relational modeling, strict role-based access control, query performance, and REST APIs that connect dashboards and third-party services.',
 ];
 
@@ -106,7 +109,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     id: 'eliteevince-upteams',
     role: 'Laravel Developer',
     company: 'EliteEvince Technology',
-    product: 'UpTeams — Multi-Tenant Field-Force SaaS',
+    product: 'UpTeams',
     period: 'Jan 2026 – Present',
     summary:
       'Develop and maintain a live multi-tenant platform combining SFA, CRM, HRM, and GPS visit tracking used daily by field teams across client organizations.',
@@ -342,8 +345,8 @@ export const PROJECT_CATEGORIES: { id: ProjectCategory; label: string }[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'servicebook',
-    title: 'ServiceBook',
+    id: 'skillslot',
+    title: 'SkillSlot',
     subtitle: 'Online Service Booking & Management Platform',
     domain: 'Multi-Industry SaaS',
     category: 'laravel',
@@ -351,35 +354,61 @@ export const PROJECTS: ProjectItem[] = [
     previewType: 'servicebook',
     featured: true,
     summary:
-      'A multi-industry booking platform (salons, fitness, healthcare, pet services, and repair) where customers discover providers and book or manage appointments.',
-    stack: ['Laravel 12', 'PHP', 'Blade', 'Tailwind CSS', 'MySQL', 'REST API', 'Chart.js'],
+      'A multi-industry booking platform (formerly ServiceBook) where customers discover providers, manage favorites, and book appointments across categories with provider payouts and admin approvals.',
+    stack: ['Laravel 12', 'PHP 8.2+', 'Blade', 'Tailwind CSS', 'MySQL', 'Spatie RBAC', 'GSAP'],
     caseStudyTitle: 'Role separation & booking insights',
     caseStudyPoints: [
-      'Built separate role-based workflows and permissions (RBAC) for customers, service providers, and administrators.',
-      'Designed provider discovery and appointment booking flows backed by relational MySQL schemas and REST endpoints.',
-      'Created provider analytics dashboards with Chart.js visualizing bookings and performance trends.',
+      'Built separate role-based workflows and permissions (Spatie RBAC) for customers, service providers, and administrators.',
+      'Designed provider discovery, favorites, availability slots, reviews, payments, and payout flows backed by relational MySQL schemas.',
+      'Enhanced UX with smooth GSAP animations and skeleton loading screens for snappy browsing.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29/SkillSlot',
+    liveUrl: 'https://skillslot-pi.vercel.app',
+    liveLabel: 'Live Demo',
   },
   {
     id: 'beauty-parlour',
     title: 'Beauty Parlour Platform',
-    subtitle: 'Multi-Tenant Management System',
-    domain: 'Multi-Tenant SaaS',
+    subtitle: 'VS / Aura Beauty Studio — Full-Stack Salon App',
+    domain: 'Full-Stack SaaS',
     category: 'fullstack',
     accent: '#34d399',
     previewType: 'beauty',
     featured: true,
     summary:
-      'A multi-tenant web application for beauty parlours where each parlour operates inside its own isolated workspace on a shared platform.',
-    stack: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS'],
-    caseStudyTitle: 'Isolated workspaces on a shared stack',
+      'A full-stack beauty parlour and salon management platform featuring service bookings, product checkout, JWT authentication with rotating refresh tokens, and analytics dashboards.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MySQL', 'Tailwind CSS', 'Recharts'],
+    caseStudyTitle: 'Clean layered architecture & concurrency safety',
     caseStudyPoints: [
-      'Structured tenant-isolated workspaces so each parlour manages its own operations securely on one shared codebase.',
-      'Built the front end in React and TypeScript with Tailwind CSS, connected to a Node.js API.',
-      'Leveraged AI-assisted development tools to speed up prototyping, debugging, and iterative feature delivery.',
+      'Structured a layered backend (Routes → Middleware → Controllers → Services → Repositories) with atomic MySQL transactions to prevent double-booking and overselling.',
+      'Implemented JWT access tokens with rotating hashed refresh tokens, Zod validation, rate limiting, and Helmet security headers.',
+      'Built a responsive React + TypeScript front end with Tailwind CSS and Recharts analytics dashboards.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29/BeautyCare',
+    liveUrl: 'https://beautycare-flame.vercel.app',
+    liveLabel: 'Live Demo',
+  },
+  {
+    id: 'govexam-prep',
+    title: 'GovExam Prep',
+    subtitle: 'Data-Driven Government Exam Preparation Platform',
+    domain: 'EdTech',
+    category: 'fullstack',
+    accent: '#a78bfa',
+    previewType: 'govexam',
+    featured: true,
+    summary:
+      'A preparation platform for SSC, UPSC, Banking, Railway, and State PSC exams featuring targeted mock tests, student search trends, and interactive study tools.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Express.js', 'MongoDB'],
+    caseStudyTitle: 'Interactive mock tests & study workflows',
+    caseStudyPoints: [
+      'Built responsive study dashboards and mock test experiences for major competitive exams using React, Tailwind CSS, and Framer Motion.',
+      'Backed user authentication and progress tracking with an Express.js, Mongoose/MongoDB, and JWT REST API.',
+      'Designed clean visual hierarchies so students can revise comfortably across desktop, tablet, and mobile screens.',
+    ],
+    githubUrl: 'https://github.com/sharadraval29/PREPARATION',
+    liveUrl: 'https://govexam-prep.vercel.app',
+    liveLabel: 'Live Demo',
   },
   {
     id: 'patient-appointment',
@@ -398,7 +427,7 @@ export const PROJECTS: ProjectItem[] = [
       'Secured access with session-based authentication and role checks separating admin and staff CRUD actions.',
       'Built responsive Blade templates so appointments can be created, edited, and deleted on desktop and mobile.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29/appointmnet-system',
   },
   {
     id: 'event-management',
@@ -417,7 +446,7 @@ export const PROJECTS: ProjectItem[] = [
       'Used Laravel and MySQL for reliable record storage, paired with AJAX updates to keep the interface snappy.',
       'Added SweetAlert feedback dialogs after user actions for clear confirmation and error handling.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29',
   },
   {
     id: 'college-management',
@@ -435,7 +464,7 @@ export const PROJECTS: ProjectItem[] = [
       'Student details, attendance entries, and exam results evolve on separate schedules—normalizing them into linked tables keeps historical records intact.',
       'Enabled administrators to update profile data without rewriting or risking past attendance logs.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29',
   },
   {
     id: 'whatsapp-clone',
@@ -454,7 +483,7 @@ export const PROJECTS: ProjectItem[] = [
       'Focused on crafting crisp, reusable Dart and Flutter widgets for chat lists, tabs, and conversation views.',
       'Tested responsive layout behavior across different mobile screen dimensions. Covers UI only.',
     ],
-    githubUrl: 'https://github.com/SHARADRAVAL',
+    githubUrl: 'https://github.com/sharadraval29',
   },
 ];
 

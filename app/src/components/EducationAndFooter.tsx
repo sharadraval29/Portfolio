@@ -6,14 +6,14 @@ export function EducationSection() {
   return (
     <section
       id="education"
-      className="border-t border-white/10 bg-surface-1/40 py-24 md:py-28"
+      className="border-t border-white/10 bg-surface-1/40 py-20 sm:py-24 md:py-28"
     >
-      <div className="mx-auto max-w-5xl px-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal>
           <p className="font-mono text-xs font-medium tracking-[0.18em] text-sky-300">
             EDUCATION
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
             Academic foundation
           </h2>
         </Reveal>
@@ -27,7 +27,7 @@ export function EducationSection() {
             {EDUCATION.map((item, idx) => (
               <Reveal key={item.degree} delay={idx * 0.05} className="relative">
                 <span
-                  className={`absolute -left-[22px] top-1.5 h-3 w-3 rounded-full border-2 bg-surface-0 sm:-left-[29px] ${
+                  className={`absolute -left-[23px] top-1.5 h-3 w-3 rounded-full border-2 bg-surface-0 sm:-left-[29px] ${
                     item.current ? 'border-emerald-400' : 'border-slate-500'
                   }`}
                   aria-hidden="true"
@@ -64,12 +64,12 @@ export function Footer() {
 
   return (
     <footer className="border-t border-white/10 bg-[#04070d] py-12">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div>
             <a
               href="#top"
-              className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white"
+              className="inline-flex min-h-[40px] items-center gap-2.5 text-lg font-bold tracking-tight text-white"
             >
               <BrandMark className="h-7 w-7" />
               <span>
@@ -81,20 +81,20 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-300">
-            <a href="#about" className="transition-colors hover:text-white">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+            <a href="#about" className="inline-flex min-h-[38px] items-center transition-colors hover:text-white">
               About
             </a>
-            <a href="#experience" className="transition-colors hover:text-white">
+            <a href="#experience" className="inline-flex min-h-[38px] items-center transition-colors hover:text-white">
               Experience
             </a>
-            <a href="#skills" className="transition-colors hover:text-white">
+            <a href="#skills" className="inline-flex min-h-[38px] items-center transition-colors hover:text-white">
               Skills
             </a>
-            <a href="#projects" className="transition-colors hover:text-white">
+            <a href="#projects" className="inline-flex min-h-[38px] items-center transition-colors hover:text-white">
               Projects
             </a>
-            <a href="#contact" className="transition-colors hover:text-white">
+            <a href="#contact" className="inline-flex min-h-[38px] items-center transition-colors hover:text-white">
               Contact
             </a>
           </div>
